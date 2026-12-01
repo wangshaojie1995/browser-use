@@ -168,7 +168,7 @@ def _sender_kwargs() -> dict[str, Any]:
 		# NEW_PROCESS_GROUP, NO_WINDOW: a console with no window, which the venv launcher's child (uv, venv
 		# python.exe) inherits. Not DETACHED: Windows ignores NO_WINDOW with it, and the child then gets a new,
 		# visible console (#6474).
-		kw['creationflags'] = 0x00000200 | 0x08000000
+		kw['creationflags'] = 0x00000008 | 0x00000200 | 0x08000000  # PROOF ONLY: main's flags (DETACHED)
 	else:
 		kw['start_new_session'] = True
 	return kw
